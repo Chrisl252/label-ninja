@@ -4,7 +4,7 @@
  * Adsterra site (owner ruling 2026-10-23: all domains except thewowdb, wowgoldfarms,
  * mike-devaney, raylenethomas, chris-vibes, vegaswaterheaterhelp, keepitpassive).
  * Formats: Banner + Native Banner on every site, plus Popunder where cfg.pop is set
- * (owner ruling 2026-10-25 lifted the 2026-09-02 ban; Social Bar stays OFF).
+ * (owner ruling 2026-10-25 lifted the 2026-09-02 ban; Social Bar ON since 2026-11-26).
  *
  * Display placement, no page markup needed:
  *   1. top    — leaderboard under the site header (728x90 / 468x60 / 320x50 by width)
@@ -45,6 +45,7 @@
     "label-ninja.com": {
       site: 6017188,
       pop: "https://abscloud.org/1/6e9751f7d5ed6a2e2ad4ebb76283a398",
+      social: "https://bauval.org/14/a93b7748449b2385fd80838e6121d179", // Social Bar ON (Chris OK 2026-11-23, wired 2026-11-26), placement 30989527
       native: "7f03f3acbabb2b437db11567b1c807df",
       b728: "87ceb287cd55c02c4725e2c482ffd379",
       b468: "3b32f70f65ba28e0f94f7ae5e0336c73",
@@ -148,6 +149,7 @@
     "label-ninja.com": {
       site: 6017188,
       pop: "https://abscloud.org/1/6e9751f7d5ed6a2e2ad4ebb76283a398",
+      social: "https://bauval.org/14/a93b7748449b2385fd80838e6121d179", // Social Bar ON (Chris OK 2026-11-23, wired 2026-11-26), placement 30989527
       native: "7f03f3acbabb2b437db11567b1c807df",
       b728: "87ceb287cd55c02c4725e2c482ffd379",
       b468: "3b32f70f65ba28e0f94f7ae5e0336c73",
@@ -303,6 +305,15 @@
     (document.body || document.head).appendChild(s);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { place(); pop(); });
-  else { place(); pop(); }
+  // 6. Social Bar: page-level script at the end of <body>; only sites with cfg.social.
+  function social() {
+    if (!cfg.social) return;
+    var s = document.createElement("script");
+    s.setAttribute("data-cfasync", "false");
+    s.src = cfg.social;
+    document.body.appendChild(s);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { place(); pop(); social(); });
+  else { place(); pop(); social(); }
 })();
