@@ -11,8 +11,7 @@
  *   2. middle — 300x250 between top-level blocks of <main>, never inside a tool/form
  *   3. bottom — Native Banner just above the footer
  *   4. rail   — 160x600 sticky in the right gutter, only on screens >= 1500px
- *   5. pop    — Popunder script on the page itself, at most once per visitor per 24h
- *               (local guard here + frequency cap in the Adsterra placement)
+ *   5. pop    — Popunder script on the page itself, NO frequency cap (owner ruling 2026-11-04)
  * Each display unit renders inside a sandboxed iframe with a fixed reserved size
  * (zero layout shift). Default = srcdoc iframe. Sites with a strict page CSP set
  * cfg.frame = "/adframe.html": the unit then loads that same-origin page (served with
@@ -146,17 +145,6 @@
       b300: "d0900bc317b5ee01cccdd95e0b8e23e7",
       b160: "54d5889970da291f1d919cad59267893"
     },
-    "label-ninja.com": {
-      site: 6017188,
-      pop: "https://abscloud.org/1/6e9751f7d5ed6a2e2ad4ebb76283a398",
-      social: "https://bauval.org/14/a93b7748449b2385fd80838e6121d179", // Social Bar ON (Chris OK 2026-11-23, wired 2026-11-26), placement 30989527
-      native: "7f03f3acbabb2b437db11567b1c807df",
-      b728: "87ceb287cd55c02c4725e2c482ffd379",
-      b468: "3b32f70f65ba28e0f94f7ae5e0336c73",
-      b320: "e21c4427a4e2ee9c5930fd47337c38c4",
-      b300: "b47773d97fcbb57140d6193f0271ce25",
-      b160: "e5e76331b92e2b8babea592c775c1a89"
-    },
     "fbaessentials.com": {
       site: 5975180,
       pop: "https://abscloud.org/1/5b0b6f1b32ed413e5869461827de47fd",
@@ -289,15 +277,9 @@
   }
 
   // 5. Popunder — page-level script (Adsterra needs the real document for its click trigger).
-  // Local 24h guard so a visitor sees at most one pop per day even if the placement cap slips.
+  // No local frequency guard: popunder is uncapped by owner ruling.
   function pop() {
     if (!cfg.pop) return;
-    var k = "sp-pop-at", now = Date.now();
-    try {
-      var last = +localStorage.getItem(k) || 0;
-      if (now - last < 86400000) return;
-      localStorage.setItem(k, String(now));
-    } catch (e) { /* storage blocked: fall through, placement cap still applies */ }
     var s = document.createElement("script");
     s.async = true;
     s.setAttribute("data-cfasync", "false");

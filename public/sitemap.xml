@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://label-ninja.com/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://label-ninja.com/shipping-label-to-4x6</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://label-ninja.com/whatnot-labels</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://label-ninja.com/guides/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://label-ninja.com/guides/8-5x11-shipping-label-to-4x6</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://label-ninja.com/guides/best-4x6-thermal-label-printers</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://label-ninja.com/guides/print-amazon-return-label-4x6</loc>
@@ -51,5 +51,45 @@
   <url>
     <loc>https://label-ninja.com/terms</loc>
     <lastmod>2026-10-05</lastmod>
+  </url>
+  <url>
+    <loc>https://label-ninja.com/guides/crop-shipping-label-to-4x6</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://label-ninja.com/guides/usps-label-to-4x6</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://label-ninja.com/guides/ups-label-to-4x6</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://label-ninja.com/guides/poshmark-mercari-label-4x6</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://label-ninja.com/guides/etsy-shipping-label-4x6</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://label-ninja.com/guides/whatnot-how-to-change-label-size</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://label-ninja.com/guides/4x6-thermal-printer-setup</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://label-ninja.com/guides/rollo-vs-zebra-vs-munbyn</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://label-ninja.com/guides/thermal-label-printer-troubleshooting</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://label-ninja.com/guides/fnsku-label-sizes-thermal</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
 </urlset>
