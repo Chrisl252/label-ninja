@@ -296,6 +296,11 @@
     document.body.appendChild(s);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { place(); pop(); social(); });
-  else { place(); pop(); social(); }
+  // data-page-only on the <script> tag: Social Bar + Popunder only, no injected boxes
+  // (tool pages; banners pay $0 on this account, 2026-12-19 scan).
+  var me = document.currentScript;
+  var pageOnly = !!(me && me.hasAttribute("data-page-only"));
+  function run() { if (!pageOnly) place(); pop(); social(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
 })();
