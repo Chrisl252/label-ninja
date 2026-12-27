@@ -68,6 +68,7 @@
 
     var catalog = [
       ['Shipping label to 4x6', '/shipping-label-to-4x6', 'Convert PDF image screenshot crop'],
+      ['Combine shipping labels', '/combine-shipping-labels', 'merge multiple labels one PDF batch bulk'],
       ['Warehouse bin labels', '/#tools/warehouse-rack-bin-label-generator', 'rack shelf barcode batch'],
       ['Whatnot show numbers', '/whatnot-labels', 'auction lots numbered labels'],
       ['FNSKU labels', '/#tools/amazon-fba-fnsku-generator', 'Amazon existing product identifier'],

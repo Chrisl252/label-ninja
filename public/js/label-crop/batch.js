@@ -5,6 +5,7 @@
 import { detectLabel } from './detect.js';
 import { planPage } from './layouts.js';
 import { presetRect } from './geometry.js';
+import { wholePagePlan } from './pagesize.js';
 
 const DETECT_WIDTH = 640;
 const THUMB_WIDTH = 180;
@@ -45,7 +46,9 @@ export function createBatch(getSources) {
   }
 
   function itemsFor(page, pixels, opts) {
-    const parts = planPage({ pixels, layout: opts.layout, preset: opts.preset, slip: opts.slip, detect: detectLabel, fixedRect: presetRect(opts.preset) });
+    const { dispW, dispH } = page.source.pages[page.pageIndex];
+    const whole = opts.layout === 'single' ? wholePagePlan(page.source.kind, dispW, dispH, () => detectLabel(pixels)) : null;
+    const parts = whole || planPage({ pixels, layout: opts.layout, preset: opts.preset, slip: opts.slip, detect: detectLabel, fixedRect: presetRect(opts.preset) });
     const labels = parts.filter((p) => p.role === 'label').length;
     return parts.map((part) => ({
       key: itemSeq++, page, source: page.source, pageIndex: page.pageIndex, role: part.role, slot: part.slot,

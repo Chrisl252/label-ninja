@@ -8,6 +8,7 @@ import { createPagesView } from './pages-view.js';
 import { createBatch, cloneThumb } from './batch.js';
 import { friendlyError } from './errors.js';
 import { readPrefs, writePrefs } from './prefs.js';
+import { outputFileName } from './filename.js';
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -194,7 +195,7 @@ async function makePdf() {
     invalidateOutput();
     state.outputUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
     els.download.href = state.outputUrl;
-    els.download.download = size === '4x6' ? 'shipping-labels-4x6.pdf' : 'shipping-labels-100x150mm.pdf';
+    els.download.download = outputFileName(items.map((it) => it.source.name), size);
     els.download.hidden = false; els.print.hidden = false;
     const extra = rastered ? ` ${plural(rastered, 'page')} came from a locked PDF, so ${rastered === 1 ? 'it was' : 'they were'} copied as 300 dpi images.` : '';
     say(`Done: ${plural(pages, 'page')}, ${OUTPUT_SIZES[size].label} each, ${(bytes.length / 1024).toFixed(0)} KB.${extra}`, 'ok');

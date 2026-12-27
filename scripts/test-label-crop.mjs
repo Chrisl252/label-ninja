@@ -12,6 +12,8 @@ import { LAYOUTS, layoutCells, cellToPage, cropPixels, slipRegion, planPage } fr
 import { buildSamplePdf } from '../public/js/label-crop/sample.js';
 import { friendlyError, LabelFileError } from '../public/js/label-crop/errors.js';
 import { readPrefs, writePrefs, sanitizePrefs, PREF_DEFAULTS, PREF_KEY } from '../public/js/label-crop/prefs.js';
+import { outputFileName, slugName } from '../public/js/label-crop/filename.js';
+import { isLabelSized, wholePagePlan } from '../public/js/label-crop/pagesize.js';
 import { inflateSync } from 'node:zlib';
 
 let passed = 0;
@@ -316,6 +318,18 @@ await test('prefs: sanitized round trip; broken storage falls back to defaults',
   assert.deepEqual(readPrefs(throwing), PREF_DEFAULTS);
   assert.equal(writePrefs(PREF_DEFAULTS, throwing), false);
   assert.deepEqual(readPrefs(null), PREF_DEFAULTS);
+});
+
+await test('page size: 4x6 pages are kept whole; letter and A4 pages are still cropped', () => {
+  for (const [w, h] of [[288, 432], [432, 288], [288, 486], [283.46, 425.2]]) assert.equal(isLabelSized('pdf', w, h), true, `${w}x${h}`);
+  for (const [w, h] of [[612, 792], [595.28, 841.89], [612, 918], [144, 216], [0, 0]]) assert.equal(isLabelSized('pdf', w, h), false, `${w}x${h}`);
+  assert.equal(isLabelSized('image', 812, 1218), true);
+  assert.equal(isLabelSized('image', 1700, 2200), false);
+  const none = () => ({ method: 'content' }), frame = () => ({ method: 'frame' });
+  assert.deepEqual(wholePagePlan('pdf', 288, 432, frame)[0].rect, { x: 0, y: 0, w: 1, h: 1 });
+  assert.equal(wholePagePlan('image', 812, 1218, none).length, 1);
+  assert.equal(wholePagePlan('image', 812, 1218, frame), null);
+  assert.equal(wholePagePlan('pdf', 612, 792, none), null);
 });
 
 console.log(`\n${passed} tests passed`);
