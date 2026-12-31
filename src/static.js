@@ -7,12 +7,18 @@
 // Real URLs that public/js/app/app.js routes on window.location.pathname.
 // /reset is the password-reset link sent by src/auth.js; /account is the account deep link.
 export const SPA_PATHS = new Set(['/account', '/account/', '/reset', '/reset/']);
+// These paths are served from '/', so they would inherit the homepage's ad-friendly CSP
+// from public/_headers. Account and password pages must not run ad scripts.
+export const STRICT_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:";
 const NOT_FOUND_PATHS = new Set(['/404', '/404.html']);
 
 export async function serveStatic(request, env) {
   const url = new URL(request.url);
   if (SPA_PATHS.has(url.pathname)) {
-    return env.ASSETS.fetch(new Request(new URL('/', url).toString(), request));
+    const res = await env.ASSETS.fetch(new Request(new URL('/', url).toString(), request));
+    const page = new Response(res.body, res);
+    page.headers.set('Content-Security-Policy', STRICT_CSP);
+    return page;
   }
   if (NOT_FOUND_PATHS.has(url.pathname)) return notFound(request, env);
   const res = await env.ASSETS.fetch(request);
