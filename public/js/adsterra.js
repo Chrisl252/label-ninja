@@ -42,6 +42,7 @@
       b160: "8874f1691c59ba8fd723e1938f7aba52"
     },
     "label-ninja.com": {
+      noBanners: true, // 2026-12-30: banners + native earned $0 in 30d; popunder + Social Bar only across all pages
       site: 6017188,
       pop: "https://abscloud.org/1/6e9751f7d5ed6a2e2ad4ebb76283a398",
       social: "https://bauval.org/14/a93b7748449b2385fd80838e6121d179", // Social Bar ON (Chris OK 2026-11-23, wired 2026-11-26), placement 30989527
@@ -236,6 +237,7 @@
   }
 
   function place() {
+    if (cfg.noBanners) return; // popunder + Social Bar only
     var header = document.querySelector("body > header, header.site-header, .site-header, body > nav, header");
     var footer = document.querySelector("body > footer, footer.site-footer, .site-footer, footer");
     var main = mainEl();
